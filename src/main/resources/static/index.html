@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Controle de Empréstimos</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="brand">
+            <div class="brand-name">Controle de Empréstimos</div>
+            <div class="brand-description">Sistema de Gestão de Equipamentos</div>
+        </div>
+
+        <div class="header-user">
+            Usuário: <strong>Administrador</strong>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <a href="index.html" class="active">Início</a>
+        <a href="pages/usuarios.html">Usuários</a>
+        <a href="pages/equipamentos.html">Equipamentos</a>
+        <a href="pages/emprestimos.html">Empréstimos</a>
+        <a href="pages/devolucoes.html">Devoluções</a>
+    </nav>
+
+    <main class="main-content">
+
+        <div class="page-header">
+            <h1>Painel de Controle</h1>
+            <p>Resumo das informações cadastradas no sistema.</p>
+        </div>
+
+        <section class="page-section">
+
+            <div class="section-heading">
+                <h2>Resumo geral</h2>
+            </div>
+
+            <div class="summary-panel">
+
+                <div class="summary-item">
+                    <span>Usuários cadastrados</span>
+                    <strong id="totalUsuarios">--</strong>
+                </div>
+
+                <div class="summary-item">
+                    <span>Equipamentos</span>
+                    <strong id="totalEquipamentos">--</strong>
+                </div>
+
+                <div class="summary-item">
+                    <span>Empréstimos</span>
+                    <strong id="totalEmprestimos">--</strong>
+                </div>
+
+                <div class="summary-item">
+                    <span>Devoluções</span>
+                    <strong id="totalDevolucoes">--</strong>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="page-section">
+
+            <div class="section-heading">
+                <h2>Informações do sistema</h2>
+            </div>
+
+            <div class="system-info">
+
+                <div class="system-info-row">
+                    <span class="info-label">Serviço da aplicação:</span>
+                    <span>Spring Boot</span>
+                </div>
+
+                <div class="system-info-row">
+                    <span class="info-label">Banco de dados:</span>
+                    <span>MySQL</span>
+                </div>
+
+                <div class="system-info-row">
+                    <span class="info-label">Conexão com a API:</span>
+                    <strong id="statusAPI">Verificando conexão...</strong>
+                </div>
+
+            </div>
+        </section>
+
+        <footer>
+            Sistema de Controle de Empréstimos
+        </footer>
+
+    </main>
+
+    <script src="js/app.js"></script>
+
+</body>
+</html>

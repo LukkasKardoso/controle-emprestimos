@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Equipamentos - Controle de Empréstimos</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div>
+            <div class="brand-name">Controle de Empréstimos</div>
+            <div class="brand-description">Sistema de Gestão de Equipamentos</div>
+        </div>
+
+        <div class="header-user">
+            Usuário: <strong>Administrador</strong>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <a href="../index.html">Início</a>
+        <a href="usuarios.html">Usuários</a>
+        <a href="equipamentos.html" class="active">Equipamentos</a>
+        <a href="emprestimos.html">Empréstimos</a>
+        <a href="devolucoes.html">Devoluções</a>
+    </nav>
+
+    <main class="main-content">
+
+        <section class="page-header">
+            <h1>Cadastro de Equipamentos</h1>
+            <p>Gerencie os equipamentos disponíveis para empréstimo.</p>
+        </section>
+
+        <section class="page-section">
+            <div class="section-heading">
+                <h2>Dados do Equipamento</h2>
+            </div>
+
+            <div class="form-panel">
+                <form id="formEquipamento">
+
+                    <input type="hidden" id="equipamentoId">
+
+                    <div class="form-group">
+                        <label for="nome">Nome do equipamento</label>
+                        <input
+                            type="text"
+                            id="nome"
+                            name="nome"
+                            placeholder="Digite o nome do equipamento"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="descricao">Descrição</label>
+                        <input
+                            type="text"
+                            id="descricao"
+                            name="descricao"
+                            placeholder="Digite a descrição do equipamento"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" id="botaoSalvar">
+                            Salvar Equipamento
+                        </button>
+
+                        <button
+                            type="button"
+                            class="secondary-button"
+                            id="botaoCancelar"
+                        >
+                            Cancelar
+                        </button>
+                    </div>
+
+                    <p id="mensagemFormulario" class="form-message"></p>
+
+                </form>
+            </div>
+        </section>
+
+        <section class="page-section">
+            <div class="section-heading">
+                <h2>Equipamentos Cadastrados</h2>
+            </div>
+
+            <div class="table-panel">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nome</th>
+                            <th>Descrição</th>
+                            <th class="actions-column">Ações</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tabelaEquipamentos">
+                        <tr>
+                            <td colspan="4">Carregando equipamentos...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p id="mensagemTabela" class="table-message"></p>
+        </section>
+
+        <footer>
+            Sistema de Controle de Empréstimos de Equipamentos
+        </footer>
+
+    </main>
+
+    <script src="../js/equipamentos.js"></script>
+</body>
+</html>

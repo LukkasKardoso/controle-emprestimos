@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Usuários - Controle de Empréstimos</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="brand">
+            <div class="brand-name">Controle de Empréstimos</div>
+            <div class="brand-description">Sistema de Gestão de Equipamentos</div>
+        </div>
+
+        <div class="header-user">
+            Usuário: <strong>Administrador</strong>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <a href="../index.html">Início</a>
+        <a href="usuarios.html" class="active">Usuários</a>
+        <a href="equipamentos.html">Equipamentos</a>
+        <a href="emprestimos.html">Empréstimos</a>
+        <a href="devolucoes.html">Devoluções</a>
+    </nav>
+
+    <main class="main-content">
+
+        <div class="page-header">
+            <h1>Cadastro de Usuários</h1>
+            <p>Gerenciamento dos usuários cadastrados no sistema.</p>
+        </div>
+
+        <section class="page-section">
+
+            <div class="section-heading">
+                <h2 id="tituloFormulario">Novo usuário</h2>
+            </div>
+
+            <form id="formUsuario" class="form-panel">
+
+                <input type="hidden" id="usuarioId">
+
+                <div class="form-group">
+                    <label for="nome">Nome completo</label>
+                    <input type="text" id="nome" required maxlength="150"
+                           placeholder="Digite o nome do usuário">
+                </div>
+
+                <div class="form-group">
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" required maxlength="150"
+                           placeholder="Digite o e-mail">
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" id="btnSalvar">Cadastrar usuário</button>
+                    <button type="button" id="btnCancelar" class="secondary-button"
+                            hidden>Cancelar edição</button>
+                </div>
+
+                <p id="mensagemFormulario" class="form-message"></p>
+
+            </form>
+
+        </section>
+
+        <section class="page-section">
+
+            <div class="section-heading">
+                <h2>Usuários cadastrados</h2>
+            </div>
+
+            <div class="table-panel">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nome</th>
+                            <th>E-mail</th>
+                            <th class="actions-column">Ações</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tabelaUsuarios">
+                        <tr>
+                            <td colspan="4">Carregando usuários...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p id="mensagemTabela" class="table-message"></p>
+
+        </section>
+
+        <footer>
+            Sistema de Controle de Empréstimos
+        </footer>
+
+    </main>
+
+    <script src="../js/usuarios.js"></script>
+
+</body>
+</html>

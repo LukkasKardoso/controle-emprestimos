@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Devoluções - Controle de Empréstimos</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div>
+            <div class="brand-name">Controle de Empréstimos</div>
+            <div class="brand-description">Sistema de Gestão de Equipamentos</div>
+        </div>
+
+        <div class="header-user">
+            Usuário: <strong>Administrador</strong>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <a href="../index.html">Início</a>
+        <a href="usuarios.html">Usuários</a>
+        <a href="equipamentos.html">Equipamentos</a>
+        <a href="emprestimos.html">Empréstimos</a>
+        <a href="devolucoes.html" class="active">Devoluções</a>
+    </nav>
+
+    <main class="main-content">
+
+        <section class="page-header">
+            <h1>Cadastro de Devoluções</h1>
+            <p>Registre e gerencie as devoluções de equipamentos.</p>
+        </section>
+
+        <section class="page-section">
+            <div class="section-heading">
+                <h2>Dados da Devolução</h2>
+            </div>
+
+            <div class="form-panel">
+                <form id="formDevolucao">
+
+                    <input type="hidden" id="devolucaoId">
+
+                    <div class="form-group">
+                        <label for="usuario">Usuário</label>
+                        <select id="usuario" name="usuario" required>
+                            <option value="">Carregando usuários...</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="equipamento">Equipamento</label>
+                        <select id="equipamento" name="equipamento" required>
+                            <option value="">Carregando equipamentos...</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="dataDevolucao">Data da devolução</label>
+                        <input
+                            type="date"
+                            id="dataDevolucao"
+                            name="dataDevolucao"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" id="botaoSalvar">
+                            Registrar Devolução
+                        </button>
+
+                        <button
+                            type="button"
+                            class="secondary-button"
+                            id="botaoCancelar"
+                        >
+                            Cancelar
+                        </button>
+                    </div>
+
+                    <p id="mensagemFormulario" class="form-message"></p>
+
+                </form>
+            </div>
+        </section>
+
+        <section class="page-section">
+            <div class="section-heading">
+                <h2>Devoluções Registradas</h2>
+            </div>
+
+            <div class="table-panel">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Usuário</th>
+                            <th>Equipamento</th>
+                            <th>Data da Devolução</th>
+                            <th class="actions-column">Ações</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tabelaDevolucoes">
+                        <tr>
+                            <td colspan="5">Carregando devoluções...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p id="mensagemTabela" class="table-message"></p>
+        </section>
+
+        <footer>
+            Sistema de Controle de Empréstimos de Equipamentos
+        </footer>
+
+    </main>
+
+    <script src="../js/devolucoes.js"></script>
+</body>
+</html>

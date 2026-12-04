@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Controle de Empréstimos</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Verdana, Arial, sans-serif;
+            font-size: 16px;
+            color: #333333;
+            background-color: #e9e9e9;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .login-container {
+            width: 420px;
+            max-width: 90%;
+            background-color: #ffffff;
+            border: 1px solid #cccccc;
+        }
+
+        .login-header {
+            background-color: #245B68;
+            color: #ffffff;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .login-header h1 {
+            font-size: 23px;
+            margin-bottom: 8px;
+        }
+
+        .login-header p {
+            font-size: 14px;
+        }
+
+        .login-content {
+            padding: 30px;
+        }
+
+        .login-content h2 {
+            font-size: 20px;
+            margin-bottom: 25px;
+            color: #245B68;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #aaaaaa;
+            font-family: Verdana, Arial, sans-serif;
+            font-size: 15px;
+        }
+
+        .form-group input:focus {
+            outline: 2px solid #327482;
+            border-color: #327482;
+        }
+
+        .login-button {
+            width: 100%;
+            padding: 13px;
+            background-color: #245B68;
+            color: #ffffff;
+            border: none;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .login-button:hover {
+            background-color: #327482;
+        }
+
+        .login-message {
+            margin-bottom: 18px;
+            padding: 12px;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .error-message {
+            background-color: #f5e5e4;
+            color: #A64B45;
+            border: 1px solid #A64B45;
+        }
+
+        .logout-message {
+            background-color: #e4eff1;
+            color: #245B68;
+            border: 1px solid #327482;
+        }
+
+        .login-footer {
+            padding: 15px;
+            text-align: center;
+            border-top: 1px solid #dddddd;
+            color: #666666;
+            font-size: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="login-container">
+
+        <header class="login-header">
+            <h1>Controle de Empréstimos</h1>
+            <p>Sistema de Gestão de Equipamentos</p>
+        </header>
+
+        <section class="login-content">
+
+            <h2>Acesso do Administrador</h2>
+
+            <div id="error-message" class="login-message error-message"
+                 style="display: none;">
+                E-mail ou senha inválidos.
+            </div>
+
+            <div id="logout-message" class="login-message logout-message"
+                 style="display: none;">
+                Você saiu do sistema com sucesso.
+            </div>
+
+            <form action="/login" method="post">
+
+                <div class="form-group">
+                    <label for="username">E-mail</label>
+                    <input
+                        type="email"
+                        id="username"
+                        name="username"
+                        placeholder="Digite seu e-mail"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Senha</label>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Digite sua senha"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="login-button">
+                    Entrar no sistema
+                </button>
+
+            </form>
+
+        </section>
+
+        <footer class="login-footer">
+            Sistema de uso administrativo
+        </footer>
+
+    </main>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+
+        if (params.has("error")) {
+            document.getElementById("error-message").style.display = "block";
+        }
+
+        if (params.has("logout")) {
+            document.getElementById("logout-message").style.display = "block";
+        }
+    </script>
+
+</body>
+</html>
